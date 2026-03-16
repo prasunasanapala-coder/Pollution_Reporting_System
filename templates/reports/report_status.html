@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card shadow-sm rounded-4">
+            <div class="card-body p-4">
+                <h1 class="h3 mb-3">Report Status</h1>
+                <div class="row g-3">
+                    <div class="col-md-6"><strong>Report ID:</strong> {{ report.report_id }}</div>
+                    <div class="col-md-6"><strong>Reporter:</strong> Unknown</div>
+                    <div class="col-md-6"><strong>Pollution Type:</strong> {{ report.pollution_type }}</div>
+                    <div class="col-md-6"><strong>Status:</strong> <span class="badge status-badge">{{ report.status }}</span></div>
+                    <div class="col-12"><strong>Location:</strong> {{ report.location }}</div>
+                    <div class="col-12"><strong>Description:</strong><br />{{ report.description }}</div>
+                    <div class="col-md-6"><strong>Submitted On:</strong> {{ report.created_at }}</div>
+                </div>
+
+                {% if report.image %}
+                <div class="mt-3">
+                    <h2 class="h6">Image Evidence</h2>
+                    <img src="{{ report.image.url }}" alt="Pollution evidence" class="img-fluid rounded" />
+                </div>
+                {% endif %}
+
+                {% if report.status == 'Resolved' and not has_feedback %}
+                    <a href="{% url 'submit_feedback' %}" class="btn btn-success mt-3">Submit Feedback</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

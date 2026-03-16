@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section>
+    <h1 class="h3 mb-3">Public Pollution Reports</h1>
+    <p class="text-muted">Recent complaints from citizens. Reporter identity is always hidden.</p>
+
+    <div class="row g-3">
+        {% for report in reports %}
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100 report-card shadow-sm">
+                {% if report.image %}
+                    <img src="{{ report.image.url }}" class="card-img-top" alt="Report image" />
+                {% endif %}
+                <div class="card-body">
+                    <h2 class="h6">{{ report.pollution_type }}</h2>
+                    <p class="small mb-1"><strong>Location:</strong> {{ report.location }}</p>
+                    <p class="small mb-1"><strong>Reporter:</strong> Unknown</p>
+                    <p class="small mb-1"><strong>Status:</strong> <span class="badge status-badge">{{ report.status }}</span></p>
+                    <p class="small text-muted mb-0">{{ report.created_at }}</p>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <p>No public reports available.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

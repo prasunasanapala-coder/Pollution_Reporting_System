@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="hero-card p-4 p-md-5 rounded-4 mb-4">
+    <h1 class="display-6 fw-bold">Report Pollution, Protect Your Community</h1>
+    <p class="lead mb-4">Submit pollution complaints anonymously. Your identity is never required and always stored as Unknown.</p>
+    <div class="d-flex flex-wrap gap-2">
+        <a href="{% url 'submit_report' %}" class="btn btn-primary btn-lg">Submit Anonymous Report</a>
+        <a href="{% url 'track_report_form' %}" class="btn btn-outline-light btn-lg">Track Existing Report</a>
+    </div>
+</section>
+
+<section>
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="h4 mb-0">Recent Reports</h2>
+        <a href="{% url 'public_reports' %}" class="btn btn-sm btn-outline-primary">View All</a>
+    </div>
+
+    <div class="row g-3">
+        {% for report in recent_reports %}
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100 report-card shadow-sm">
+                <div class="card-body">
+                    <h3 class="h6 card-title">{{ report.pollution_type }}</h3>
+                    <p class="small text-muted mb-1"><strong>Location:</strong> {{ report.location }}</p>
+                    <p class="small text-muted mb-1"><strong>Reporter:</strong> Unknown</p>
+                    <p class="small mb-2"><strong>Status:</strong> <span class="badge status-badge">{{ report.status }}</span></p>
+                    <a href="{% url 'track_report' report.report_id %}" class="btn btn-sm btn-outline-secondary">Check Report</a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <p>No reports submitted yet.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

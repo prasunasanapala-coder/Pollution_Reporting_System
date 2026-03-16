@@ -1,0 +1,44 @@
+{% extends 'admin_base.html' %}
+
+{% block content %}
+<section class="hero-card p-4 p-md-5 rounded-4 mb-4">
+    <h1 class="display-6 fw-bold">Admin Page</h1>
+    <p class="lead mb-4">This section is separate from the user page and is restricted to authorized staff members.</p>
+    <a href="{% url 'admin_dashboard' %}" class="btn btn-light btn-lg">Open Reports Dashboard</a>
+</section>
+
+<section class="row g-3">
+    <div class="col-md-3">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h2 class="h6">Total Reports</h2>
+                <p class="display-6 mb-0">{{ stats.total }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h2 class="h6">Pending</h2>
+                <p class="display-6 mb-0">{{ stats.pending }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h2 class="h6">Under Review</h2>
+                <p class="display-6 mb-0">{{ stats.under_review }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h2 class="h6">Resolved</h2>
+                <p class="display-6 mb-0">{{ stats.resolved }}</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

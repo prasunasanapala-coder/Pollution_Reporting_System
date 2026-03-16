@@ -1,0 +1,65 @@
+:root {
+    --bg-top: #f4fbf8;
+    --bg-bottom: #e4f2ff;
+    --brand: #0e5a8a;
+    --brand-dark: #063a59;
+    --highlight: #1e8f6f;
+    --text-main: #102532;
+    --card-bg: #ffffff;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(160deg, var(--bg-top), var(--bg-bottom));
+    color: var(--text-main);
+}
+
+.nav-custom {
+    background: linear-gradient(90deg, var(--brand-dark), var(--brand));
+}
+
+.navbar-brand,
+.nav-custom .nav-link {
+    color: #ffffff;
+}
+
+.nav-custom .nav-link:hover {
+    color: #d8f8ff;
+}
+
+.hero-card {
+    background: radial-gradient(circle at top right, #2fa18f, #1c618a 60%, #103957 100%);
+    color: #ffffff;
+    box-shadow: 0 12px 35px rgba(7, 53, 79, 0.25);
+}
+
+.report-card {
+    border: 1px solid #d4e5f1;
+    background-color: var(--card-bg);
+}
+
+.status-badge {
+    background-color: #edf7ff;
+    color: #07456a;
+    border: 1px solid #b8d8ed;
+}
+
+.footer-custom {
+    background-color: #0c2f45;
+    color: #d7e7f1;
+}
+
+.card {
+    border: 0;
+}
+
+.table thead th {
+    background-color: #e7f4ff;
+    color: #0f3f60;
+}
+
+@media (max-width: 768px) {
+    .hero-card .btn {
+        width: 100%;
+    }
+}
